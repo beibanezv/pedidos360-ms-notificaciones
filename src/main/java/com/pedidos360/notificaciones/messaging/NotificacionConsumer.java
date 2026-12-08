@@ -42,7 +42,7 @@ public class NotificacionConsumer extends BaseConsumer {
       if (event == null || event.ordenId() == null
           || event.emailComprador() == null || event.emailComprador().isBlank()
           || event.items() == null || event.items().isEmpty()) {
-        throw new IllegalArgumentException("orden.registrada inválida: " + event);
+        throw new IllegalArgumentException("orden.registrada no tiene los campos requeridos");
       }
       emailService.enviarConfirmacionOrden(event.ordenId(), event.items().size(),
           event.emailComprador());
