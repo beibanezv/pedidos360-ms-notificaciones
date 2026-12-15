@@ -40,11 +40,11 @@ public class EmailService {
     mailSender.send(msg);
   }
 
-  /** Confirmación de compra ante orden.registrada (va al comprador). */
+  /** Acuse de recibo ante orden.registrada, antes del resultado de stock y pago. */
   public void enviarConfirmacionOrden(UUID ordenId, int cantidadItems, String emailComprador) {
     enviar(emailComprador,
         "Pedidos360: tu orden " + ordenId + " quedó registrada",
-        "Hola,\n\nTu compra de " + cantidadItems + " ítem(s) (orden " + ordenId
-            + ") quedó registrada y está en preparación.\n\nGracias por comprar en Pedidos360.");
+        "Hola,\n\nRecibimos tu orden de " + cantidadItems + " ítem(s) (orden " + ordenId
+            + "). Consulta en Mis órdenes el estado de la reserva y del pago.\n\nGracias por visitar Pedidos360.");
   }
 }
